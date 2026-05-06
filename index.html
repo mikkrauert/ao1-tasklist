@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AO1 Tasklist — Loopstock AI Catalog Foundation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div>
+        <p class="eyebrow">EIS arendusosak · AO1</p>
+        <h1>Loopstock AI Catalog Foundation</h1>
+        <p class="lead">Lihtne töölaud esimese arendusosaku taotluse ettevalmistamiseks.</p>
+      </div>
+      <section class="progress-card" aria-label="Progress">
+        <div class="progress-row">
+          <strong id="progressPercent">0%</strong>
+          <span id="progressCount">0 / 0 tehtud</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      </section>
+    </div>
+    <nav class="container toolbar" aria-label="Tööriista tegevused">
+      <button class="filter active" data-filter="all">Kõik</button>
+      <button class="filter" data-filter="open">Tegemata</button>
+      <button class="filter" data-filter="done">Tehtud</button>
+      <button id="exportBtn">Ekspordi JSON</button>
+      <label class="file-button" for="importFile">Impordi JSON</label>
+      <input id="importFile" type="file" accept="application/json" />
+      <button id="resetBtn" class="danger">Reset</button>
+    </nav>
+  </header>
+
+  <main class="container" id="app" aria-live="polite"></main>
+
+  <footer class="container footer">
+    <p>Andmed salvestuvad ainult sinu brauseri localStorage'isse. Varundamiseks kasuta JSON eksporti.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
