@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AO1 ülesannete jälgija EIS arendusosaku ettevalmistuseks" />
+    <title>AO1 ülesannete jälgija</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dark">
+    <header class="topbar">
+      <div>
+        <h1>AO1 ülesannete jälgija</h1>
+        <p class="subtitle">EIS arendusosaku ettevalmistuse kontrollnimekiri</p>
+      </div>
+      <div class="progress-card" aria-live="polite">
+        <p class="progress-title">Edenemine</p>
+        <p class="progress-main"><span id="progress-percent">0%</span></p>
+        <p class="progress-sub"><span id="progress-count">0/0 tehtud</span></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Filtrid ja tegevused">
+        <div class="filters" role="group" aria-label="Ülesannete filter">
+          <button class="btn btn-filter active" data-filter="all">Kõik</button>
+          <button class="btn btn-filter" data-filter="open">Avatud</button>
+          <button class="btn btn-filter" data-filter="done">Tehtud</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="export-btn">Ekspordi JSON</button>
+          <label for="import-input" class="btn btn-file">Impordi JSON</label>
+          <input id="import-input" type="file" accept="application/json,.json" />
+          <button class="btn btn-danger" id="reset-btn">Lähtesta</button>
+        </div>
+      </section>
+
+      <section id="checklist" class="checklist" aria-label="AO1 kontrollnimekiri"></section>
+    </main>
+
+    <template id="task-template">
+      <article class="task-item">
+        <label class="task-main">
+          <input type="checkbox" class="task-checkbox" />
+          <span class="checkmark" aria-hidden="true"></span>
+          <span class="task-text"></span>
+        </label>
+        <label class="note-label">
+          <span class="note-title">Märkus</span>
+          <textarea class="task-note" rows="2" maxlength="300" placeholder="Lisa lühike märkus..."></textarea>
+        </label>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
