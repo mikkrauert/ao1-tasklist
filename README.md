@@ -1,47 +1,38 @@
-# AO1 Tasklist
+# AO1 ülesannete jälgija
 
-Staatiline GitHub Pages tööriist Loopstock AO1 arendusosaku ettevalmistuse jälgimiseks.
+Staatiline GitHub Pages rakendus AO1 (EIS arendusosaku) ettevalmistuse kontrollnimekirja haldamiseks. Rakendus on mõeldud kiireks kasutamiseks ilma serverita: märgi ülesandeid tehtuks, lisa märkuseid ja jälgi edenemist.
 
-## Mida tööriist teeb?
+## Funktsioonid
 
-- Kuvab AO1 ettevalmistuse checklisti 12 sektsioonina.
-- Võimaldab ülesandeid tehtuks märkida.
-- Võimaldab iga ülesande juurde märkuse lisada.
-- Arvutab progressi protsendi ja tehtud/kokku loenduri.
-- Filtrid: kõik, tegemata, tehtud.
-- Ekspordib seisu JSON failina.
-- Impordib varasema JSON seisu tagasi.
-- Reset kustutab brauserisse salvestatud seisu.
+- Ülesanded on jaotatud sektsioonidesse.
+- Iga ülesande saab märkida tehtuks / tagasi avada.
+- Iga ülesande juurde saab lisada lühikese märkuse.
+- Edenemise kokkuvõte: protsent + tehtud/kokku loendur.
+- Filtrid: **Kõik**, **Avatud**, **Tehtud**.
+- Olek salvestub brauseri `localStorage`-sse.
+- Olekut saab eksportida JSON-failina.
+- Olekut saab JSON-failist importida.
+- Olekut saab lähtestada kinnitusega.
 
-## Kuidas lokaalselt kasutada?
+## Kohalik käivitamine
 
-Ava `index.html` brauseris.
+1. Ava projekti kaust.
+2. Ava fail `index.html` otse brauseris (double click või *Open File*).
 
-Backend'i, andmebaasi, build step'i ega sõltuvusi ei ole.
+Build-sammu ega sõltuvusi ei ole. GitHub Pages juurkataloogi `index.html` laadib rakenduse failid `static/app.js` ja `static/styles.css`.
 
 ## GitHub Pages deploy
 
-1. Mine repo seadetes: `Settings → Pages`.
-2. Source: `Deploy from branch`.
-3. Branch: `main`.
-4. Folder: `/root`.
-5. Salvesta.
+1. Pushi failid `main` harusse.
+2. Ava GitHubis: **Settings → Pages**.
+3. **Source**: *Deploy from branch*.
+4. **Branch**: `main`.
+5. **Folder**: `/ (root)`.
+6. Salvesta. Mõne hetke pärast on rakendus avalik GitHub Pages URL-il.
 
-GitHub loob Pages lingi mõne hetke pärast.
+## Andmete püsivus ja varundus
 
-## Andmete salvestamine
+- Ülesannete olek ja märkused salvestatakse lokaalselt brauseri `localStorage` võtme alla.
+- Soovitav on teha perioodiliselt varukoopia nupuga **Ekspordi JSON**.
+- Taastamiseks kasuta **Impordi JSON**.
 
-Tööriist salvestab linnukesed ja märkused sinu brauseri `localStorage`isse.
-
-See tähendab:
-
-- refreshi järel andmed säilivad;
-- teises brauseris või seadmes neid automaatselt ei ole;
-- varundamiseks kasuta `Ekspordi JSON`;
-- teises seadmes jätkamiseks kasuta `Impordi JSON`.
-
-## Projekti fookus
-
-AO1 projekt on `Loopstock AI Catalog Foundation` — AI-põhine kataloogimigratsiooni ja tooteandmete struktureerimise prototüüp.
-
-Projekt ei ole rendiäri, rendiveebi, e-poe ega konkreetse kliendikeskkonna arendus.

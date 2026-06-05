@@ -1,44 +1,57 @@
 <!doctype html>
 <html lang="et">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AO1 Tasklist — Loopstock AI Catalog Foundation</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-grid">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AO1 ülesannete jälgija EIS arendusosaku ettevalmistuseks" />
+    <title>AO1 ülesannete jälgija</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body class="dark">
+    <header class="topbar">
       <div>
-        <p class="eyebrow">EIS arendusosak · AO1</p>
-        <h1>Loopstock AI Catalog Foundation</h1>
-        <p class="lead">Lihtne töölaud esimese arendusosaku taotluse ettevalmistamiseks.</p>
+        <h1>AO1 ülesannete jälgija</h1>
+        <p class="subtitle">EIS arendusosaku ettevalmistuse kontrollnimekiri</p>
       </div>
-      <section class="progress-card" aria-label="Progress">
-        <div class="progress-row">
-          <strong id="progressPercent">0%</strong>
-          <span id="progressCount">0 / 0 tehtud</span>
+      <div class="progress-card" aria-live="polite">
+        <p class="progress-title">Edenemine</p>
+        <p class="progress-main"><span id="progress-percent">0%</span></p>
+        <p class="progress-sub"><span id="progress-count">0/0 tehtud</span></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Filtrid ja tegevused">
+        <div class="filters" role="group" aria-label="Ülesannete filter">
+          <button class="btn btn-filter active" data-filter="all">Kõik</button>
+          <button class="btn btn-filter" data-filter="open">Avatud</button>
+          <button class="btn btn-filter" data-filter="done">Tehtud</button>
         </div>
-        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="actions">
+          <button class="btn" id="export-btn">Ekspordi JSON</button>
+          <label for="import-input" class="btn btn-file">Impordi JSON</label>
+          <input id="import-input" type="file" accept="application/json,.json" />
+          <button class="btn btn-danger" id="reset-btn">Lähtesta</button>
+        </div>
       </section>
-    </div>
-    <nav class="container toolbar" aria-label="Tööriista tegevused">
-      <button class="filter active" data-filter="all">Kõik</button>
-      <button class="filter" data-filter="open">Tegemata</button>
-      <button class="filter" data-filter="done">Tehtud</button>
-      <button id="exportBtn">Ekspordi JSON</button>
-      <label class="file-button" for="importFile">Impordi JSON</label>
-      <input id="importFile" type="file" accept="application/json" />
-      <button id="resetBtn" class="danger">Reset</button>
-    </nav>
-  </header>
 
-  <main class="container" id="app" aria-live="polite"></main>
+      <section id="checklist" class="checklist" aria-label="AO1 kontrollnimekiri"></section>
+    </main>
 
-  <footer class="container footer">
-    <p>Andmed salvestuvad ainult sinu brauseri localStorage'isse. Varundamiseks kasuta JSON eksporti.</p>
-  </footer>
+    <template id="task-template">
+      <article class="task-item">
+        <label class="task-main">
+          <input type="checkbox" class="task-checkbox" />
+          <span class="checkmark" aria-hidden="true"></span>
+          <span class="task-text"></span>
+        </label>
+        <label class="note-label">
+          <span class="note-title">Märkus</span>
+          <textarea class="task-note" rows="2" maxlength="300" placeholder="Lisa lühike märkus..."></textarea>
+        </label>
+      </article>
+    </template>
 
-  <script src="app.js"></script>
-</body>
+    <script src="static/app.js"></script>
+  </body>
 </html>
